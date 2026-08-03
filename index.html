@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>NIAAN STUDIO — Creating Worlds. Telling Stories.</title>
+    
+    <!-- Security Meta Policies -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; audio-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    
+    <!-- Tailwind CSS CDN with Container Queries & Forms -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts: Sora & Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind Configuration (Magenta + Purple + Coral Color System & Sora + Manrope Typography) -->
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#FFF8F2",
+              "secondary": "#B8B0B5",
+              "accent-magenta": "#FF2D75",
+              "accent-purple": "#8B35FF",
+              "accent-coral": "#FF7043",
+              "accent-pink": "#FF5DA2",
+              "accent-cream": "#FFE6C7",
+              "accent": "#FF2D75",
+              "background": "#080808",
+              "surface": "#111014",
+              "surface-card": "#16141B",
+              "surface-container-lowest": "#080808",
+              "surface-container-low": "#0D0C10",
+              "surface-container": "#111014",
+              "surface-container-high": "#18161E",
+              "surface-container-highest": "#1F1C28",
+              "primary-container": "#FF2D75",
+              "on-primary-container": "#FFFFFF",
+              "on-surface": "#FFF8F2",
+              "on-surface-variant": "#B8B0B5",
+              "border-subtle": "#25222E",
+              "outline": "#25222E"
+            },
+            borderRadius: {
+              DEFAULT: "0.375rem",
+              lg: "0.75rem",
+              xl: "1rem",
+              '2xl': "1.5rem",
+              '3xl': "2rem",
+              full: "9999px"
+            },
+            spacing: {
+              "container-max": "1440px",
+              "section-gap": "120px",
+              unit: "8px",
+              "margin-mobile": "16px",
+              gutter: "24px",
+              "margin-desktop": "64px"
+            },
+            fontFamily: {
+              "headline-xl": ["'Sora'", "sans-serif"],
+              "headline-lg": ["'Sora'", "sans-serif"],
+              "headline-md": ["'Sora'", "sans-serif"],
+              "headline-sm": ["'Sora'", "sans-serif"],
+              "body-lg": ["'Manrope'", "sans-serif"],
+              "body-md": ["'Manrope'", "sans-serif"],
+              "label-caps": ["'Manrope'", "sans-serif"],
+              "display": ["'Sora'", "sans-serif"],
+              "body": ["'Manrope'", "sans-serif"]
+            }
+          }
+        }
+      };
+    </script>
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body class="bg-background text-on-surface font-body-md min-h-screen selection:bg-accent-magenta selection:text-white overflow-x-hidden">
+
+    <!-- Preloader -->
+    <div id="preloader" class="preloader">
+      <div class="loader-spinner"></div>
+      <div id="preloader-text" class="preloader-text">0%</div>
+      <div class="text-xs text-secondary font-label-caps tracking-[0.15em] uppercase font-semibold">INITIALIZING 3D ENGINE</div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- STICKY MODERN NAVIGATION BAR -->
+    <!-- ================================================================= -->
+    <header id="main-navbar" class="fixed top-0 left-0 w-full z-50 px-4 md:px-margin-desktop py-4 md:py-5 transition-all duration-300 bg-gradient-to-b from-[#080808]/95 via-[#080808]/80 to-transparent">
+      <div class="max-w-container-max mx-auto flex items-center justify-between">
+        
+        <!-- Logo on Left (Official Crest preserved) -->
+        <a href="#hero-stage" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-lg overflow-hidden border border-[#25222E] bg-black flex items-center justify-center p-0.5 group-hover:border-accent-magenta transition-all shadow-lg">
+            <img src="/frames/ezgif-frame-270.jpg" alt="NIAAN STUDIO Official Crest" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+          </div>
+          <span class="font-headline-md font-extrabold text-xl md:text-2xl text-primary tracking-tight group-hover:text-accent-pink transition-colors">
+            NIAAN STUDIO
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-8 font-label-caps text-xs tracking-[0.08em] font-semibold">
+          <a href="#hero-stage" class="nav-link text-primary py-1">HOME</a>
+          <a href="#games" class="nav-link text-primary py-1">GAMES</a>
+          <a href="#about" class="nav-link text-primary py-1">ABOUT</a>
+          <a href="#journey" class="nav-link text-primary py-1">JOURNEY</a>
+          <a href="#leadership" class="nav-link text-accent-pink hover:text-primary transition-colors py-1 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent-magenta animate-pulse"></span>
+            <span>FOUNDERS</span>
+          </a>
+          <a href="#news" class="nav-link text-primary py-1">NEWS</a>
+        </nav>
+
+        <!-- Right Action Button -->
+        <div class="hidden sm:flex items-center gap-4">
+          <a 
+            href="#games" 
+            class="btn-primary-gradient px-6 py-2.5 rounded-full font-label-caps text-xs font-bold uppercase tracking-[0.08em] flex items-center gap-2"
+          >
+            <span>EXPLORE PRODUCTIONS</span>
+            <span class="material-symbols-outlined text-base font-bold" data-icon="sports_esports">sports_esports</span>
+          </a>
+        </div>
+
+        <!-- Mobile Hamburger Button -->
+        <button 
+          id="mobile-menu-btn" 
+          class="lg:hidden w-11 h-11 rounded-full bg-surface border border-[#25222E] flex items-center justify-center text-primary hover:text-accent-magenta transition-colors"
+          aria-label="Toggle Navigation"
+        >
+          <span class="material-symbols-outlined text-2xl" id="menu-icon" data-icon="menu">menu</span>
+        </button>
+
+      </div>
+    </header>
+
+    <!-- Mobile Drawer Menu Overlay -->
+    <div id="mobile-drawer" class="fixed inset-0 z-40 bg-[#080808]/95 backdrop-blur-2xl flex flex-col justify-center items-center gap-6 opacity-0 pointer-events-none transition-all duration-300 lg:hidden">
+      <a href="#hero-stage" class="mobile-nav-link font-headline-lg text-3xl text-primary hover:text-accent-pink tracking-tight">HOME</a>
+      <a href="#games" class="mobile-nav-link font-headline-lg text-3xl text-primary hover:text-accent-pink tracking-tight">GAMES</a>
+      <a href="#about" class="mobile-nav-link font-headline-lg text-3xl text-primary hover:text-accent-pink tracking-tight">ABOUT</a>
+      <a href="#journey" class="mobile-nav-link font-headline-lg text-3xl text-primary hover:text-accent-pink tracking-tight">JOURNEY</a>
+      <a href="#leadership" class="mobile-nav-link font-headline-lg text-3xl text-accent-pink hover:text-primary tracking-tight">FOUNDERS</a>
+      <a href="#news" class="mobile-nav-link font-headline-lg text-3xl text-primary hover:text-accent-pink tracking-tight">NEWS</a>
+      <div class="mt-4 flex flex-col gap-3 w-64">
+        <a href="#games" class="btn-primary-gradient mobile-nav-link text-center px-6 py-3.5 font-label-caps text-xs font-bold uppercase tracking-[0.08em] rounded-full">
+          EXPLORE PRODUCTIONS
+        </a>
+      </div>
+    </div>
+
+
+    <!-- ================================================================= -->
+    <!-- 1. CINEMATIC 3D LOGO INTRO SCROLL ANIMATION STAGE -->
+    <!-- ================================================================= -->
+    <section id="hero-stage" class="scroll-track">
+      <div class="sticky-stage">
+        <!-- 270-frame canvas -->
+        <canvas id="animation-canvas"></canvas>
+
+        <!-- Ambient Ambient Blobs & Vignette -->
+        <div class="bg-blob w-96 h-96 bg-accent-magenta top-10 left-10"></div>
+        <div class="bg-blob w-96 h-96 bg-accent-purple bottom-10 right-10"></div>
+        <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_35%,rgba(8,8,8,0.85)_100%)] z-10"></div>
+        <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-background via-transparent to-black/60 z-10"></div>
+
+        <!-- Hero Typography & Call-To-Action Overlay (Fades out by 30% scroll) -->
+        <div id="hero-title-overlay" class="hero-title-overlay">
+          <!-- Meta Badge -->
+          <div class="hero-meta-badge">
+            <span class="w-2 h-2 rounded-full bg-accent-magenta animate-pulse"></span>
+            <span>INDEPENDENT GAME STUDIO • UNREAL ENGINE 5.5 • CREATIVE R&D</span>
+          </div>
+
+          <!-- Main Title (Sora Heavy Weight with Multi-Color Gradient Animation) -->
+          <h1 class="hero-heading">NIAAN STUDIO</h1>
+          
+          <!-- Tagline (Manrope Medium Weight, Warm White, Clean Spacing) -->
+          <p class="hero-subheading">CREATING WORLDS. TELLING STORIES.</p>
+
+          <!-- Short Description -->
+          <p class="font-body-md text-secondary text-xs sm:text-sm md:text-base max-w-xl text-center leading-relaxed mt-2 font-normal">
+            We are an independent game development studio building immersive experiences, unforgettable worlds, and games designed to inspire players.
+          </p>
+
+          <!-- Dual Hero Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-center gap-4 mt-4 pointer-events-auto">
+            <a 
+              href="#games" 
+              class="btn-primary-gradient px-8 py-3.5 rounded-xl font-label-caps text-xs font-bold uppercase tracking-[0.08em] flex items-center gap-2"
+            >
+              <span>EXPLORE PRODUCTIONS</span>
+              <span class="material-symbols-outlined text-base font-bold" data-icon="sports_esports">sports_esports</span>
+            </a>
+            <a 
+              href="#leadership" 
+              class="btn-secondary-outline px-8 py-3.5 rounded-xl font-label-caps text-xs font-bold uppercase tracking-[0.08em] flex items-center gap-2"
+            >
+              <span>MEET THE FOUNDERS</span>
+              <span class="material-symbols-outlined text-base font-bold" data-icon="group">group</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================================================================= -->
+    <!-- 2. MAIN WEBSITE CONTENT (FLOWS SEAMLESSLY BELOW SCROLL INTRO) -->
+    <!-- ================================================================= -->
+    <main class="relative z-20 bg-surface-container-lowest">
+      
+      <!-- Ambient Background Blob -->
+      <div class="bg-blob w-[500px] h-[500px] bg-accent-purple top-[5%] right-[-10%]"></div>
+      <div class="bg-blob w-[500px] h-[500px] bg-accent-coral bottom-[20%] left-[-10%]"></div>
+
+      <!-- =============================================================== -->
+      <!-- SECTION: OUR GAMES -->
+      <!-- =============================================================== -->
+      <section id="games" class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-lowest relative border-t border-[#25222E]">
+        <div class="max-w-container-max mx-auto">
+          
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-14 gap-6">
+            <div>
+              <div class="flex items-center gap-2 text-accent-pink font-label-caps text-xs md:text-sm uppercase tracking-[0.1em] mb-3 font-semibold">
+                <span class="w-2 h-2 rounded-full bg-accent-magenta animate-pulse"></span>
+                <span>STUDIO PRODUCTIONS</span>
+              </div>
+              <h2 class="font-headline-xl text-4xl md:text-6xl text-primary uppercase m-0 border-l-4 border-accent-magenta pl-4 tracking-tight leading-none font-extrabold">
+                OUR <span class="text-gradient-hero">GAMES</span>
+              </h2>
+            </div>
+            <p class="text-secondary font-body-md text-sm md:text-base max-w-md leading-relaxed font-normal">
+              Original game worlds crafted with visceral gameplay mechanics, deep storylines, and innovative art styles.
+            </p>
+          </div>
+
+          <!-- FLOWING ANIMATED MARQUEE TICKER 1 (FORWARD) -->
+          <div class="marquee-container mb-6 py-4 bg-surface border-y border-[#25222E] backdrop-blur-md rounded-2xl">
+            <div class="marquee-content flex items-center gap-8 whitespace-nowrap font-headline-md text-lg md:text-xl font-bold uppercase tracking-tight text-primary">
+              <span class="flex items-center gap-3"><span class="text-accent-magenta">⚡</span> UNDER PROGRESS <span class="text-secondary/30">•</span> LAUNCHING SOON</span>
+              <span class="flex items-center gap-3 text-secondary"><span class="text-accent-purple">⚡</span> UNREAL ENGINE 5.5 <span class="text-secondary/30">•</span> ORIGINAL IP</span>
+              <span class="flex items-center gap-3"><span class="text-accent-coral">⚡</span> STAY TUNED <span class="text-secondary/30">•</span> DEBUT TITLE IN PRODUCTION</span>
+              <span class="flex items-center gap-3 text-secondary"><span class="text-accent-pink">⚡</span> TACTILE TOUCH COMBAT <span class="text-secondary/30">•</span> 60 FPS FLUIDITY</span>
+              <!-- Seamless Loop Duplicate -->
+              <span class="flex items-center gap-3"><span class="text-accent-magenta">⚡</span> UNDER PROGRESS <span class="text-secondary/30">•</span> LAUNCHING SOON</span>
+              <span class="flex items-center gap-3 text-secondary"><span class="text-accent-purple">⚡</span> UNREAL ENGINE 5.5 <span class="text-secondary/30">•</span> ORIGINAL IP</span>
+              <span class="flex items-center gap-3"><span class="text-accent-coral">⚡</span> STAY TUNED <span class="text-secondary/30">•</span> DEBUT TITLE IN PRODUCTION</span>
+              <span class="flex items-center gap-3 text-secondary"><span class="text-accent-pink">⚡</span> TACTILE TOUCH COMBAT <span class="text-secondary/30">•</span> 60 FPS FLUIDITY</span>
+            </div>
+          </div>
+
+          <!-- FLOWING ANIMATED MARQUEE TICKER 2 (REVERSE) -->
+          <div class="marquee-container mb-12 py-3 bg-[#0D0C10] border-y border-[#25222E] backdrop-blur-md rounded-xl">
+            <div class="marquee-content-reverse flex items-center gap-8 whitespace-nowrap font-label-caps text-xs md:text-sm font-semibold uppercase tracking-[0.08em] text-secondary">
+              <span class="flex items-center gap-2">ZERO COMPROMISES <span class="text-accent-magenta">•</span> MOBILE TO PC</span>
+              <span class="flex items-center gap-2 text-primary">DEEP NARRATIVE STORYTELLING <span class="text-secondary/30">•</span> ATMOSPHERIC AUDIO</span>
+              <span class="flex items-center gap-2">CLOSED ALPHA WHITELIST OPENING SOON <span class="text-accent-purple">•</span> NIAAN STUDIO</span>
+              <span class="flex items-center gap-2 text-accent-coral">WORLD ARCHITECTURE IN R&D <span class="text-secondary/30">•</span> CLASSIFIED PRODUCTION</span>
+              <!-- Seamless Loop Duplicate -->
+              <span class="flex items-center gap-2">ZERO COMPROMISES <span class="text-accent-magenta">•</span> MOBILE TO PC</span>
+              <span class="flex items-center gap-2 text-primary">DEEP NARRATIVE STORYTELLING <span class="text-secondary/30">•</span> ATMOSPHERIC AUDIO</span>
+              <span class="flex items-center gap-2">CLOSED ALPHA WHITELIST OPENING SOON <span class="text-accent-purple">•</span> NIAAN STUDIO</span>
+              <span class="flex items-center gap-2 text-accent-coral">WORLD ARCHITECTURE IN R&D <span class="text-secondary/30">•</span> CLASSIFIED PRODUCTION</span>
+            </div>
+          </div>
+
+
+
+          <!-- High-Tech Stealth Production Teaser Stage -->
+          <div class="relative bg-surface border border-[#25222E] rounded-3xl p-8 md:p-14 overflow-hidden shadow-2xl radar-grid">
+            <div class="laser-scanner"></div>
+            
+            <div class="relative z-10 max-w-4xl mx-auto text-center">
+              
+              <div class="inline-flex items-center gap-2 bg-accent-magenta/10 border border-accent-magenta/30 px-4 py-1.5 rounded-full text-accent-pink font-label-caps text-xs font-semibold uppercase tracking-[0.08em] mb-6">
+                <span class="w-2 h-2 rounded-full bg-accent-magenta animate-pulse"></span>
+                <span>TITLES UNDER ACTIVE PRODUCTION • LAUNCHING SOON</span>
+              </div>
+
+              <h3 class="font-headline-xl text-3xl md:text-5xl text-primary uppercase mb-6 tracking-tight leading-tight font-extrabold">
+                NEW GAMING EXPERIENCES IN DEVELOPMENT
+              </h3>
+
+              <p class="font-body-lg text-secondary text-base md:text-lg leading-relaxed mb-10 max-w-2xl mx-auto font-normal">
+                We are actively engineering our debut original titles from scratch. Powered by Unreal Engine 5, custom tactile touch physics, and cinematic sound design — built to deliver unforgettable player experiences.
+              </p>
+
+              <!-- Call to Action -->
+              <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a 
+                  href="#community" 
+                  class="btn-primary-gradient w-full sm:w-auto px-8 py-4 rounded-xl font-label-caps text-xs font-bold uppercase tracking-[0.08em] flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(255,45,117,0.3)] hover:scale-105"
+                >
+                  <span>GET PLAYTEST & LAUNCH ALERTS</span>
+                  <span class="material-symbols-outlined text-base font-bold" data-icon="notifications_active">notifications_active</span>
+                </a>
+                <a 
+                  href="#journey" 
+                  class="btn-secondary-outline w-full sm:w-auto px-8 py-4 rounded-xl font-label-caps text-xs font-bold uppercase tracking-[0.08em] flex items-center justify-center gap-2"
+                >
+                  <span>VIEW STUDIO ROADMAP</span>
+                  <span class="material-symbols-outlined text-base font-bold" data-icon="alt_route">alt_route</span>
+                </a>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- =============================================================== -->
+      <!-- SECTION: STUDIO JOURNEY TIMELINE -->
+      <!-- =============================================================== -->
+      <section id="journey" class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-low relative border-t border-[#25222E]">
+        <div class="max-w-container-max mx-auto">
+          
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-accent-pink font-label-caps text-xs md:text-sm uppercase tracking-[0.1em] block mb-3 font-semibold">STUDIO ROADMAP</span>
+            <h2 class="font-headline-xl text-4xl md:text-6xl text-primary uppercase m-0 tracking-tight font-extrabold">
+              STUDIO <span class="text-gradient-hero">JOURNEY</span>
+            </h2>
+            <p class="text-secondary font-body-lg text-base md:text-lg mt-4 leading-relaxed font-normal">
+              Our deliberate roadmap of growth: mastering agile mobile development first, then forging into PC and console universes.
+            </p>
+          </div>
+
+          <div class="relative max-w-4xl mx-auto">
+            <div class="absolute left-4 md:left-1/2 top-4 bottom-4 w-0.5 bg-gradient-to-b from-accent-magenta via-accent-purple to-accent-coral md:-translate-x-1/2"></div>
+
+            <div class="flex flex-col gap-12">
+              
+              <!-- 2026 Founded -->
+              <div class="relative flex flex-col md:flex-row items-start md:items-center gap-8 pl-12 md:pl-0">
+                <div class="md:w-1/2 md:text-right md:pr-12">
+                  <span class="font-label-caps text-xs text-accent-magenta font-semibold tracking-[0.1em] block mb-1">2026</span>
+                  <h4 class="font-headline-md text-xl md:text-2xl text-primary uppercase font-bold tracking-tight">NIAAN STUDIO FOUNDED</h4>
+                  <p class="text-secondary font-body-md text-sm mt-2 leading-relaxed font-normal">
+                    Established as an independent indie game studio with zero outside compromises. Committed to player-first storytelling and pure gameplay.
+                  </p>
+                </div>
+                <div class="absolute left-2 md:left-1/2 top-1.5 md:top-auto w-5 h-5 rounded-full bg-accent-magenta border-4 border-[#080808] md:-translate-x-1/2 shadow-[0_0_15px_rgba(255,45,117,0.8)]"></div>
+                <div class="md:w-1/2 md:pl-12 hidden md:block">
+                  <span class="text-xs font-label-caps text-accent-pink bg-accent-magenta/10 border border-accent-magenta/30 px-3 py-1 rounded-full font-semibold">MILESTONE ACHIEVED ✓</span>
+                </div>
+              </div>
+
+              <!-- 2026 First Game -->
+              <div class="relative flex flex-col md:flex-row items-start md:items-center gap-8 pl-12 md:pl-0">
+                <div class="md:w-1/2 md:text-right md:pr-12 hidden md:block">
+                  <span class="text-xs font-label-caps text-accent-pink bg-accent-purple/10 border border-accent-purple/30 px-3 py-1 rounded-full font-semibold">IN ACTIVE PRODUCTION ⚡</span>
+                </div>
+                <div class="absolute left-2 md:left-1/2 top-1.5 md:top-auto w-5 h-5 rounded-full bg-accent-purple border-4 border-[#080808] md:-translate-x-1/2 shadow-[0_0_15px_rgba(139,53,255,0.8)]"></div>
+                <div class="md:w-1/2 md:pl-12">
+                  <span class="font-label-caps text-xs text-accent-purple font-semibold tracking-[0.1em] block mb-1">2026</span>
+                  <h4 class="font-headline-md text-xl md:text-2xl text-primary uppercase font-bold tracking-tight">FIRST GAME PROJECT</h4>
+                  <p class="text-secondary font-body-md text-sm mt-2 leading-relaxed font-normal">
+                    Initiated full production on Project 001 for mobile. Developing custom touch combat choreography, cinematic lighting, and lore documents.
+                  </p>
+                </div>
+              </div>
+
+              <!-- 2027 Public Release -->
+              <div class="relative flex flex-col md:flex-row items-start md:items-center gap-8 pl-12 md:pl-0">
+                <div class="md:w-1/2 md:text-right md:pr-12">
+                  <span class="font-label-caps text-xs text-accent-coral font-semibold tracking-[0.1em] block mb-1">2027</span>
+                  <h4 class="font-headline-md text-xl md:text-2xl text-primary uppercase font-bold tracking-tight">FIRST PUBLIC RELEASE</h4>
+                  <p class="text-secondary font-body-md text-sm mt-2 leading-relaxed font-normal">
+                    Worldwide launch of our debut mobile title on iOS and Android. Community onboarding, live operations, and regular content expansions.
+                  </p>
+                </div>
+                <div class="absolute left-2 md:left-1/2 top-1.5 md:top-auto w-5 h-5 rounded-full bg-accent-coral border-4 border-[#080808] md:-translate-x-1/2 shadow-[0_0_15px_rgba(255,112,67,0.8)]"></div>
+                <div class="md:w-1/2 md:pl-12 hidden md:block">
+                  <span class="text-xs font-label-caps text-accent-cream bg-accent-coral/10 border border-accent-coral/30 px-3 py-1 rounded-full font-semibold">GLOBAL LAUNCH STAGE</span>
+                </div>
+              </div>
+
+              <!-- Future PC & Console -->
+              <div class="relative flex flex-col md:flex-row items-start md:items-center gap-8 pl-12 md:pl-0">
+                <div class="md:w-1/2 md:text-right md:pr-12 hidden md:block">
+                  <span class="text-xs font-label-caps text-secondary bg-white/5 border border-[#25222E] px-3 py-1 rounded-full font-semibold">AAA EXPANSION</span>
+                </div>
+                <div class="absolute left-2 md:left-1/2 top-1.5 md:top-auto w-5 h-5 rounded-full bg-[#25222E] border-4 border-[#080808] md:-translate-x-1/2"></div>
+                <div class="md:w-1/2 md:pl-12">
+                  <span class="font-label-caps text-xs text-accent-pink font-semibold tracking-[0.1em] block mb-1">FUTURE</span>
+                  <h4 class="font-headline-md text-xl md:text-2xl text-primary uppercase font-bold tracking-tight">PC & CONSOLE DEVELOPMENT</h4>
+                  <p class="text-secondary font-body-md text-sm mt-2 leading-relaxed font-normal">
+                    Transitioning our intellectual properties to PC (Steam) and next-generation consoles utilizing Unreal Engine 5 Nanite and Lumen power.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Future Global Game Studio -->
+              <div class="relative flex flex-col md:flex-row items-start md:items-center gap-8 pl-12 md:pl-0">
+                <div class="md:w-1/2 md:text-right md:pr-12">
+                  <span class="font-label-caps text-xs text-accent-magenta font-semibold tracking-[0.1em] block mb-1">FUTURE</span>
+                  <h4 class="font-headline-md text-xl md:text-2xl text-primary uppercase font-bold tracking-tight">GLOBAL GAME STUDIO</h4>
+                  <p class="text-secondary font-body-md text-sm mt-2 leading-relaxed font-normal">
+                    A recognized independent gaming powerhouse creating multi-media franchises, mentoring aspiring creators, and leading global gaming culture.
+                  </p>
+                </div>
+                <div class="absolute left-2 md:left-1/2 top-1.5 md:top-auto w-5 h-5 rounded-full bg-accent-magenta border-4 border-[#080808] md:-translate-x-1/2 shadow-[0_0_15px_rgba(255,45,117,0.5)]"></div>
+                <div class="md:w-1/2 md:pl-12 hidden md:block">
+                  <span class="text-xs font-label-caps text-accent-pink bg-accent-magenta/10 border border-accent-magenta/30 px-3 py-1 rounded-full font-semibold">STUDIO HORIZON</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- =============================================================== -->
+      <!-- SECTION: ABOUT NIAAN STUDIO -->
+      <!-- =============================================================== -->
+      <section id="about" class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-lowest relative border-t border-[#25222E]">
+        <div class="max-w-container-max mx-auto">
+          
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <div class="lg:col-span-6">
+              <span class="text-accent-pink font-label-caps text-xs md:text-sm uppercase tracking-[0.1em] block mb-3 font-semibold">ORIGINALITY & PASSION</span>
+              <h2 class="font-headline-xl text-4xl md:text-6xl text-primary uppercase m-0 leading-tight mb-8 font-extrabold">
+                ABOUT <span class="text-gradient-hero">NIAAN STUDIO</span>
+              </h2>
+              
+              <div class="p-6 md:p-8 bg-surface rounded-2xl border-l-4 border-accent-magenta border-y border-r border-[#25222E] mb-8 shadow-xl">
+                <p class="font-body-lg text-primary text-base md:text-lg leading-relaxed italic font-normal">
+                  "NIAAN Studio is an independent game development studio built with a simple vision: to create worlds that players remember. We combine creativity, technology, storytelling, and innovation to develop unique interactive experiences."
+                </p>
+              </div>
+
+              <p class="font-body-md text-secondary text-sm md:text-base leading-relaxed mb-8 font-normal">
+                We started from scratch with zero capital, powered only by deep technical mastery, artistic hunger, and a refusal to make generic games. Every mechanic is tested until it feels satisfying; every storyline is written to provoke genuine emotion.
+              </p>
+
+              <div class="grid grid-cols-2 gap-6">
+                <div class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-accent-magenta text-2xl" data-icon="brush">brush</span>
+                  <div>
+                    <h4 class="font-headline-sm text-base text-primary uppercase font-bold tracking-tight">UNCOMPROMISING ART</h4>
+                    <p class="text-xs text-secondary mt-1 font-normal">Dark, evocative, cinematic visuals tailored for each universe.</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-accent-purple text-2xl" data-icon="groups">groups</span>
+                  <div>
+                    <h4 class="font-headline-sm text-base text-primary uppercase font-bold tracking-tight">CREATIVE COMMUNITY</h4>
+                    <p class="text-xs text-secondary mt-1 font-normal">Building our worlds openly in dialogue with dedicated players.</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="lg:col-span-6 relative">
+              <div class="relative aspect-[4/3] rounded-3xl overflow-hidden border border-[#25222E] shadow-2xl group">
+                <img 
+                  src="/images/blueprint_8k_foundry.jpg" 
+                  alt="NIAAN STUDIO Creative Foundry" 
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                
+                <div class="absolute bottom-6 left-6 right-6 p-4 bg-[#080808]/85 backdrop-blur-xl border border-[#25222E] rounded-xl flex items-center justify-between">
+                  <div>
+                    <span class="font-label-caps text-[10px] text-accent-magenta block font-bold uppercase tracking-[0.08em]">CREATIVE FOUNDRY</span>
+                    <span class="font-headline-sm text-sm text-primary uppercase font-bold">DIGITAL WORLD BUILDING WORKSPACE</span>
+                  </div>
+                  <span class="material-symbols-outlined text-accent-pink" data-icon="auto_awesome">auto_awesome</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- =============================================================== -->
+      <!-- SECTION: THE FUTURE OF NIAAN (3 DISTINCT PILLAR CARDS) -->
+      <!-- =============================================================== -->
+      <section id="vision" class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-low relative border-t border-[#25222E]">
+        <div class="max-w-container-max mx-auto">
+          
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-accent-pink font-label-caps text-xs md:text-sm uppercase tracking-[0.1em] block mb-3 font-semibold">OUR CORE PILLARS</span>
+            <h2 class="font-headline-xl text-4xl md:text-6xl text-primary uppercase m-0 tracking-tight font-extrabold">
+              THE FUTURE OF <span class="text-gradient-hero">NIAAN</span>
+            </h2>
+            <p class="text-secondary font-body-lg text-base md:text-lg mt-4 leading-relaxed font-normal">
+              How we are shaping the next era of interactive entertainment across medium, technology, and player relationships.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- Pillar 1: GAME DEVELOPMENT (Magenta Accent) -->
+            <div class="bg-surface p-8 md:p-10 rounded-3xl border border-[#25222E] hover:border-accent-magenta/60 transition-all duration-500 group flex flex-col justify-between shadow-xl relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-32 h-32 bg-accent-magenta/10 rounded-full blur-3xl pointer-events-none group-hover:bg-accent-magenta/20 transition-all"></div>
+              <div>
+                <div class="w-14 h-14 rounded-2xl bg-accent-magenta/15 border border-accent-magenta/30 flex items-center justify-center text-accent-magenta mb-8 group-hover:bg-accent-magenta group-hover:text-white transition-all shadow-[0_0_20px_rgba(255,45,117,0.3)]">
+                  <span class="material-symbols-outlined text-2xl font-bold" data-icon="sports_esports">sports_esports</span>
+                </div>
+                <span class="font-label-caps text-xs text-accent-magenta uppercase tracking-[0.1em] block mb-2 font-bold">PILLAR 01</span>
+                <h3 class="font-headline-lg text-2xl text-primary uppercase mb-4 font-extrabold tracking-tight">GAME DEVELOPMENT</h3>
+                <p class="font-body-md text-secondary text-sm md:text-base leading-relaxed font-normal">
+                  Creating immersive games for mobile, PC, and eventually consoles. We engineer experiences that stick with players long after they put down the controller.
+                </p>
+              </div>
+              <div class="mt-8 pt-6 border-t border-[#25222E] flex items-center justify-between text-xs font-label-caps text-accent-magenta font-bold tracking-[0.08em]">
+                <span>EXPLORE ROADMAP</span>
+                <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+              </div>
+            </div>
+
+            <!-- Pillar 2: TECHNOLOGY (Purple Accent) -->
+            <div class="bg-surface p-8 md:p-10 rounded-3xl border border-[#25222E] hover:border-accent-purple/60 transition-all duration-500 group flex flex-col justify-between shadow-xl relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-32 h-32 bg-accent-purple/10 rounded-full blur-3xl pointer-events-none group-hover:bg-accent-purple/20 transition-all"></div>
+              <div>
+                <div class="w-14 h-14 rounded-2xl bg-accent-purple/15 border border-accent-purple/30 flex items-center justify-center text-accent-purple mb-8 group-hover:bg-accent-purple group-hover:text-white transition-all shadow-[0_0_20px_rgba(139,53,255,0.3)]">
+                  <span class="material-symbols-outlined text-2xl font-bold" data-icon="psychology">psychology</span>
+                </div>
+                <span class="font-label-caps text-xs text-accent-purple uppercase tracking-[0.1em] block mb-2 font-bold">PILLAR 02</span>
+                <h3 class="font-headline-lg text-2xl text-primary uppercase mb-4 font-extrabold tracking-tight">TECHNOLOGY</h3>
+                <p class="font-body-md text-secondary text-sm md:text-base leading-relaxed font-normal">
+                  Using modern technology and AI-assisted workflows to accelerate creativity, automate repetitive pipeline tasks, and unlock AAA visual fidelity at indie scale.
+                </p>
+              </div>
+              <div class="mt-8 pt-6 border-t border-[#25222E] flex items-center justify-between text-xs font-label-caps text-accent-purple font-bold tracking-[0.08em]">
+                <span>PIPELINE SPECS</span>
+                <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+              </div>
+            </div>
+
+            <!-- Pillar 3: COMMUNITY (Coral Accent) -->
+            <div class="bg-surface p-8 md:p-10 rounded-3xl border border-[#25222E] hover:border-accent-coral/60 transition-all duration-500 group flex flex-col justify-between shadow-xl relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-32 h-32 bg-accent-coral/10 rounded-full blur-3xl pointer-events-none group-hover:bg-accent-coral/20 transition-all"></div>
+              <div>
+                <div class="w-14 h-14 rounded-2xl bg-accent-coral/15 border border-accent-coral/30 flex items-center justify-center text-accent-coral mb-8 group-hover:bg-accent-coral group-hover:text-black transition-all shadow-[0_0_20px_rgba(255,112,67,0.3)]">
+                  <span class="material-symbols-outlined text-2xl font-bold" data-icon="forum">forum</span>
+                </div>
+                <span class="font-label-caps text-xs text-accent-coral uppercase tracking-[0.1em] block mb-2 font-bold">PILLAR 03</span>
+                <h3 class="font-headline-lg text-2xl text-primary uppercase mb-4 font-extrabold tracking-tight">COMMUNITY</h3>
+                <p class="font-body-md text-secondary text-sm md:text-base leading-relaxed font-normal">
+                  Building a community of players who grow alongside NIAAN Studio. Direct playtest feedback, transparent dev logs, and collective celebration of game craft.
+                </p>
+              </div>
+              <div class="mt-8 pt-6 border-t border-[#25222E] flex items-center justify-between text-xs font-label-caps text-accent-coral font-bold tracking-[0.08em]">
+                <span>COMMUNITY HUB</span>
+                <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- =============================================================== -->
+      <!-- SECTION: ANIMATED FOUNDERS & LEADERSHIP SHOWCASE -->
+      <!-- =============================================================== -->
+      <section id="leadership" class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-lowest relative border-t border-[#25222E] overflow-hidden">
+        
+        <!-- Ambient Glowing Background Accents -->
+        <div class="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-accent-magenta/10 rounded-full blur-[140px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-96 h-96 bg-accent-purple/10 rounded-full blur-[160px] pointer-events-none"></div>
+        
+        <div class="max-w-container-max mx-auto relative z-10">
+          
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <div class="inline-flex items-center gap-2 bg-accent-magenta/10 border border-accent-magenta/30 px-4 py-1.5 rounded-full text-accent-pink font-label-caps text-xs uppercase tracking-[0.08em] mb-4 font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-magenta animate-pulse"></span>
+              <span>VISIONARY LEADERSHIP</span>
+            </div>
+            <h2 class="font-headline-xl text-4xl md:text-6xl text-primary uppercase m-0 tracking-tight leading-none font-extrabold">
+              THE ARCHITECTS OF <span class="text-gradient-hero">NIAAN</span>
+            </h2>
+            <p class="text-secondary font-body-lg text-base md:text-lg mt-4 leading-relaxed font-normal">
+              Meet the minds turning raw creative ambition into next-generation interactive worlds.
+            </p>
+          </div>
+
+          <!-- 3D Holographic Founder Cards Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 max-w-6xl mx-auto">
+            
+            <!-- FOUNDER: SAI MISTARY -->
+            <div class="founder-card-wrapper" data-tilt>
+              <div class="founder-card group">
+                
+                <!-- Laser Scanner Effect -->
+                <div class="laser-scanner"></div>
+
+                <!-- Card Content -->
+                <div class="relative z-10 p-8 md:p-12 flex flex-col justify-between h-full">
+                  
+                  <!-- Top Badge Row -->
+                  <div class="flex justify-between items-center mb-8">
+                    <span class="px-4 py-1.5 bg-accent-magenta text-white font-label-caps text-xs font-bold uppercase tracking-[0.08em] rounded-full shadow-[0_0_15px_rgba(255,45,117,0.5)]">
+                      FOUNDER & GAME DIRECTOR
+                    </span>
+                    <span class="font-label-caps text-[11px] text-secondary flex items-center gap-1.5 font-semibold">
+                      <span class="w-2 h-2 rounded-full bg-accent-magenta animate-pulse"></span>
+                      CORE ACTIVE
+                    </span>
+                  </div>
+
+                  <!-- Information & Manifesto -->
+                  <div>
+                    <h3 class="font-headline-xl text-4xl md:text-5xl text-primary uppercase mb-2 tracking-tight group-hover:text-accent-pink transition-colors font-extrabold">
+                      SAI MISTARY
+                    </h3>
+                    <p class="font-label-caps text-xs text-accent-magenta tracking-[0.1em] uppercase mb-6 font-bold">
+                      FOUNDER • WORLD ARCHITECT • LEAD GAME DESIGNER
+                    </p>
+                    <p class="font-body-md text-secondary text-base leading-relaxed font-normal">
+                      Leading the creative vision, lore development, and tactile combat architecture of NIAAN Studio. Passionate about engineering deep interactive narratives that redefine player emotional connection.
+                    </p>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <!-- CO-FOUNDER: CHINMAY DHANGAR -->
+            <div class="founder-card-wrapper" data-tilt>
+              <div class="founder-card group">
+                
+                <!-- Laser Scanner Effect -->
+                <div class="laser-scanner"></div>
+
+                <!-- Card Content -->
+                <div class="relative z-10 p-8 md:p-12 flex flex-col justify-between h-full">
+                  
+                  <!-- Top Badge Row -->
+                  <div class="flex justify-between items-center mb-8">
+                    <span class="px-4 py-1.5 bg-accent-purple text-white font-label-caps text-xs font-bold uppercase tracking-[0.08em] rounded-full shadow-[0_0_15px_rgba(139,53,255,0.5)]">
+                      CO-FOUNDER & TECHNICAL DIRECTOR
+                    </span>
+                    <span class="font-label-caps text-[11px] text-secondary flex items-center gap-1.5 font-semibold">
+                      <span class="w-2 h-2 rounded-full bg-accent-purple animate-pulse"></span>
+                      PIPELINE ONLINE
+                    </span>
+                  </div>
+
+                  <!-- Information & Manifesto -->
+                  <div>
+                    <h3 class="font-headline-xl text-4xl md:text-5xl text-primary uppercase mb-2 tracking-tight group-hover:text-accent-pink transition-colors font-extrabold">
+                      CHINMAY DHANGAR
+                    </h3>
+                    <p class="font-label-caps text-xs text-accent-purple tracking-[0.1em] uppercase mb-6 font-bold">
+                      CO-FOUNDER • TECHNICAL DIRECTOR • SYSTEMS ARCHITECT
+                    </p>
+                    <p class="font-body-md text-secondary text-base leading-relaxed font-normal">
+                      Spearheading engine performance optimization, shader graphics pipelines, procedural asset pipelines, and AI-accelerated production tools across all NIAAN Studio titles.
+                    </p>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- =============================================================== -->
+      <!-- SECTION: DEVELOPMENT BLOG / NEWS -->
+      <!-- =============================================================== -->
+      <section id="news" class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-low relative border-t border-[#25222E]">
+        <div class="max-w-container-max mx-auto">
+          
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-14 gap-6">
+            <div>
+              <span class="text-accent-pink font-label-caps text-xs md:text-sm uppercase tracking-[0.1em] block mb-3 font-semibold">INSIDE THE STUDIO</span>
+              <h2 class="font-headline-xl text-4xl md:text-6xl text-primary uppercase m-0 border-l-4 border-accent-magenta pl-4 tracking-tight font-extrabold">
+                LATEST FROM <span class="text-gradient-hero">NIAAN</span>
+              </h2>
+            </div>
+            <div class="font-label-caps text-xs text-accent-magenta bg-accent-magenta/10 border border-accent-magenta/30 px-4 py-2 rounded-full font-bold uppercase tracking-[0.08em]">
+              UPDATED WEEKLY
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <article onclick="window.openNewsModal(0)" class="bg-surface rounded-2xl border border-[#25222E] hover:border-accent-magenta/60 transition-all duration-300 overflow-hidden cursor-pointer group flex flex-col justify-between">
+              <div class="p-6">
+                <div class="flex justify-between items-center text-[11px] font-label-caps text-accent-magenta mb-3 font-bold tracking-[0.08em]">
+                  <span>FOUNDER STORY</span>
+                  <span class="text-secondary/60">AUG 2026</span>
+                </div>
+                <h4 class="font-headline-sm text-xl text-primary uppercase mb-3 font-extrabold group-hover:text-accent-pink transition-colors tracking-tight">
+                  BUILDING OUR FIRST GAME FROM ₹0
+                </h4>
+                <p class="font-body-md text-secondary text-xs line-clamp-3 leading-relaxed font-normal">
+                  How we bootstrapped our game studio with zero outside capital, leveraging lean workflows, passion, and sheer focus.
+                </p>
+              </div>
+              <div class="px-6 py-4 bg-black/40 border-t border-[#25222E]/40 flex items-center justify-between text-xs font-label-caps text-accent-pink font-bold tracking-[0.08em]">
+                <span>READ ARTICLE</span>
+                <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+              </div>
+            </article>
+
+            <article onclick="window.openNewsModal(1)" class="bg-surface rounded-2xl border border-[#25222E] hover:border-accent-purple/60 transition-all duration-300 overflow-hidden cursor-pointer group flex flex-col justify-between">
+              <div class="p-6">
+                <div class="flex justify-between items-center text-[11px] font-label-caps text-accent-purple mb-3 font-bold tracking-[0.08em]">
+                  <span>DEEP DIVE</span>
+                  <span class="text-secondary/60">AUG 2026</span>
+                </div>
+                <h4 class="font-headline-sm text-xl text-primary uppercase mb-3 font-extrabold group-hover:text-accent-pink transition-colors tracking-tight">
+                  INSIDE NIAAN STUDIO PROJECT 001
+                </h4>
+                <p class="font-body-md text-secondary text-xs line-clamp-3 leading-relaxed font-normal">
+                  An exclusive look at the core mechanics, narrative themes, and character lore currently in development for our debut mobile title.
+                </p>
+              </div>
+              <div class="px-6 py-4 bg-black/40 border-t border-[#25222E]/40 flex items-center justify-between text-xs font-label-caps text-accent-purple font-bold tracking-[0.08em]">
+                <span>READ ARTICLE</span>
+                <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+              </div>
+            </article>
+
+            <article onclick="window.openNewsModal(2)" class="bg-surface rounded-2xl border border-[#25222E] hover:border-accent-coral/60 transition-all duration-300 overflow-hidden cursor-pointer group flex flex-col justify-between">
+              <div class="p-6">
+                <div class="flex justify-between items-center text-[11px] font-label-caps text-accent-coral mb-3 font-bold tracking-[0.08em]">
+                  <span>PROTOTYPING</span>
+                  <span class="text-secondary/60">AUG 2026</span>
+                </div>
+                <h4 class="font-headline-sm text-xl text-primary uppercase mb-3 font-extrabold group-hover:text-accent-pink transition-colors tracking-tight">
+                  HOW WE BUILT OUR FIRST PROTOTYPE
+                </h4>
+                <p class="font-body-md text-secondary text-xs line-clamp-3 leading-relaxed font-normal">
+                  The technical decisions behind our touch-responsive control choreography, particle systems, and Unreal Engine shader pipelines.
+                </p>
+              </div>
+              <div class="px-6 py-4 bg-black/40 border-t border-[#25222E]/40 flex items-center justify-between text-xs font-label-caps text-accent-coral font-bold tracking-[0.08em]">
+                <span>READ ARTICLE</span>
+                <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+              </div>
+            </article>
+
+            <article onclick="window.openNewsModal(3)" class="bg-surface rounded-2xl border border-[#25222E] hover:border-accent-magenta/60 transition-all duration-300 overflow-hidden cursor-pointer group flex flex-col justify-between">
+              <div class="p-6">
+                <div class="flex justify-between items-center text-[11px] font-label-caps text-accent-magenta mb-3 font-bold tracking-[0.08em]">
+                  <span>DEV UPDATE</span>
+                  <span class="text-secondary/60">AUG 2026</span>
+                </div>
+                <h4 class="font-headline-sm text-xl text-primary uppercase mb-3 font-extrabold group-hover:text-accent-pink transition-colors tracking-tight">
+                  DEVELOPMENT UPDATE #01
+                </h4>
+                <p class="font-body-md text-secondary text-xs line-clamp-3 leading-relaxed font-normal">
+                  Summary of our latest motion capture tests, ambient sound design progress, and community roadmap milestones for 2026.
+                </p>
+              </div>
+              <div class="px-6 py-4 bg-black/40 border-t border-[#25222E]/40 flex items-center justify-between text-xs font-label-caps text-accent-pink font-bold tracking-[0.08em]">
+                <span>READ ARTICLE</span>
+                <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+              </div>
+            </article>
+
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- =============================================================== -->
+      <!-- SECTION: COMMUNITY (JOIN THE JOURNEY) -->
+      <!-- =============================================================== -->
+      <section id="community" class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-lowest relative border-t border-[#25222E]">
+        <div class="max-w-container-max mx-auto text-center">
+          
+          <div class="max-w-3xl mx-auto mb-14">
+            <span class="text-accent-pink font-label-caps text-xs md:text-sm uppercase tracking-[0.1em] block mb-3 font-semibold">COMMUNITY & PLAYTESTING</span>
+            <h2 class="font-headline-xl text-4xl md:text-6xl text-primary uppercase m-0 tracking-tight font-extrabold">
+              JOIN THE <span class="text-gradient-hero">JOURNEY</span>
+            </h2>
+            <p class="text-secondary font-body-lg text-base md:text-xl mt-4 leading-relaxed font-normal">
+              Follow NIAAN Studio as we build our games from the ground up. Get exclusive concept art, playtest invites, and behind-the-scenes dev logs.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
+            
+            <a 
+              href="https://discord.com" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="p-6 bg-surface border border-[#25222E] hover:border-accent-magenta/60 rounded-2xl flex flex-col items-center gap-3 transition-all duration-300 hover:scale-105 group shadow-xl"
+            >
+              <div class="w-14 h-14 rounded-full bg-accent-magenta/15 border border-accent-magenta/30 flex items-center justify-center text-accent-magenta group-hover:bg-accent-magenta group-hover:text-white transition-colors">
+                <span class="material-symbols-outlined text-2xl font-bold" data-icon="forum">forum</span>
+              </div>
+              <span class="font-headline-sm text-base text-primary uppercase font-extrabold tracking-tight">DISCORD</span>
+              <span class="font-label-caps text-[11px] text-secondary font-semibold tracking-[0.08em]">COMMUNITY CHAT</span>
+            </a>
+
+            <a 
+              href="https://youtube.com" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="p-6 bg-surface border border-[#25222E] hover:border-accent-purple/60 rounded-2xl flex flex-col items-center gap-3 transition-all duration-300 hover:scale-105 group shadow-xl"
+            >
+              <div class="w-14 h-14 rounded-full bg-accent-purple/15 border border-accent-purple/30 flex items-center justify-center text-accent-purple group-hover:bg-accent-purple group-hover:text-white transition-colors">
+                <span class="material-symbols-outlined text-2xl font-bold" data-icon="play_circle">play_circle</span>
+              </div>
+              <span class="font-headline-sm text-base text-primary uppercase font-extrabold tracking-tight">YOUTUBE</span>
+              <span class="font-label-caps text-[11px] text-secondary font-semibold tracking-[0.08em]">DEVLOGS & TRAILERS</span>
+            </a>
+
+            <a 
+              href="https://www.instagram.com/niaanstudios" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="p-6 bg-surface border border-[#25222E] hover:border-accent-coral/60 rounded-2xl flex flex-col items-center gap-3 transition-all duration-300 hover:scale-105 group shadow-xl"
+            >
+              <div class="w-14 h-14 rounded-full bg-accent-coral/15 border border-accent-coral/30 flex items-center justify-center text-accent-coral group-hover:bg-accent-coral group-hover:text-black transition-colors">
+                <span class="material-symbols-outlined text-2xl font-bold" data-icon="photo_camera">photo_camera</span>
+              </div>
+              <span class="font-headline-sm text-base text-primary uppercase font-extrabold tracking-tight">INSTAGRAM</span>
+              <span class="font-label-caps text-[11px] text-secondary font-semibold tracking-[0.08em]">3D REELS & ART</span>
+            </a>
+
+            <a 
+              href="https://twitter.com" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="p-6 bg-surface border border-[#25222E] hover:border-accent-pink/60 rounded-2xl flex flex-col items-center gap-3 transition-all duration-300 hover:scale-105 group shadow-xl"
+            >
+              <div class="w-14 h-14 rounded-full bg-accent-pink/15 border border-accent-pink/30 flex items-center justify-center text-accent-pink group-hover:bg-accent-pink group-hover:text-black transition-colors">
+                <span class="material-symbols-outlined text-2xl font-bold" data-icon="tag">tag</span>
+              </div>
+              <span class="font-headline-sm text-base text-primary uppercase font-extrabold tracking-tight">X / TWITTER</span>
+              <span class="font-label-caps text-[11px] text-secondary font-semibold tracking-[0.08em]">ANNOUNCEMENTS</span>
+            </a>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+
+    <!-- ================================================================= -->
+    <!-- PREMIUM FOOTER -->
+    <!-- ================================================================= -->
+    <footer class="w-full bg-surface-container-lowest border-t border-[#25222E] pt-16 pb-12 px-margin-mobile md:px-margin-desktop relative">
+      <div class="max-w-container-max mx-auto flex flex-col gap-12">
+        
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-8 h-8 rounded bg-black border border-[#25222E] p-0.5 overflow-hidden">
+                <img src="/frames/ezgif-frame-270.jpg" alt="NIAAN Logo" class="w-full h-full object-cover" />
+              </div>
+              <span class="font-headline-md font-extrabold text-2xl text-primary tracking-tight">NIAAN STUDIO</span>
+            </div>
+            <p class="font-label-caps text-xs text-secondary tracking-[0.25em] uppercase font-medium">
+              CREATING WORLDS. TELLING STORIES.
+            </p>
+          </div>
+
+          <nav class="flex flex-wrap gap-6 md:gap-8 font-label-caps text-xs tracking-[0.08em] font-semibold">
+            <a href="#hero-stage" class="text-secondary hover:text-primary transition-colors">HOME</a>
+            <a href="#games" class="text-secondary hover:text-primary transition-colors">GAMES</a>
+            <a href="#about" class="text-secondary hover:text-primary transition-colors">ABOUT</a>
+            <a href="#journey" class="text-secondary hover:text-primary transition-colors">JOURNEY</a>
+            <a href="#leadership" class="text-secondary hover:text-primary transition-colors">FOUNDERS</a>
+            <a href="#news" class="text-secondary hover:text-primary transition-colors">NEWS</a>
+          </nav>
+        </div>
+
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-8 border-t border-[#25222E] font-label-caps text-xs text-secondary/60 font-medium">
+          <div>
+            © 2026 NIAAN STUDIO. ALL RIGHTS RESERVED.
+          </div>
+          <div>
+            FOUNDED BY SAI MISTARY & CHINMAY DHANGAR.
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+
+    <!-- ================================================================= -->
+    <!-- INTERACTIVE MODALS -->
+    <!-- ================================================================= -->
+    
+    <!-- Modal: Project Dossier Deep Dive -->
+    <div id="project-modal" class="fixed inset-0 z-[99999] bg-black/90 backdrop-blur-xl flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+      <div class="bg-surface border border-[#25222E] rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-10 shadow-2xl relative">
+        <button onclick="window.closeProjectModal()" class="absolute top-6 right-6 w-10 h-10 rounded-full bg-black/60 border border-[#25222E] text-primary hover:text-accent-pink flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl" data-icon="close">close</span>
+        </button>
+
+        <span class="bg-accent-magenta text-white font-label-caps text-xs px-3.5 py-1 uppercase font-bold tracking-[0.08em] rounded-full inline-block mb-4 shadow-[0_0_15px_rgba(255,45,117,0.4)]">
+          PROJECT DOSSIER // DEEP DIVE
+        </span>
+
+        <h3 class="font-headline-lg text-3xl md:text-4xl text-primary uppercase mb-4 font-extrabold tracking-tight">
+          THE OBSIDIAN REBEL (WORKING TITLE)
+        </h3>
+
+        <div class="aspect-[16/9] rounded-2xl overflow-hidden mb-6 border border-[#25222E]">
+          <img src="/images/teaser_8k_world.jpg" alt="Concept art" class="w-full h-full object-cover" />
+        </div>
+
+        <div class="space-y-4 text-secondary font-body-md text-sm leading-relaxed mb-6 font-normal">
+          <p>
+            <strong class="text-primary font-bold">Core Pillars:</strong> Fast-paced responsive combat mechanics tailored specifically for mobile touch screens without frustrating button clutter, accompanied by an emotionally grounded storyline.
+          </p>
+          <p>
+            <strong class="text-primary font-bold">World Architecture:</strong> Set across vertical dystopian districts from deep neon tunnels to skyward penthouse fortresses. Players customize their operative's tech abilities, weapon loadouts, and faction allegiances.
+          </p>
+          <p>
+            <strong class="text-primary font-bold">Release Timeline:</strong> Closed community alpha testing begins late 2026, targeting global rollout in 2027 on iOS and Google Play Store, followed by PC enhancements.
+          </p>
+        </div>
+
+        <button onclick="window.closeProjectModal(); document.querySelector('#community').scrollIntoView({behavior:'smooth'});" class="btn-primary-gradient w-full py-3.5 font-label-caps text-xs uppercase tracking-[0.08em] font-bold rounded-xl">
+          JOIN COMMUNITY FOR PLAYTEST INVITATION
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal: News Article Reader -->
+    <div id="news-modal" class="fixed inset-0 z-[99999] bg-black/90 backdrop-blur-xl flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+      <div class="bg-surface border border-[#25222E] rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-10 shadow-2xl relative">
+        <button onclick="window.closeNewsModal()" class="absolute top-6 right-6 w-10 h-10 rounded-full bg-black/60 border border-[#25222E] text-primary hover:text-accent-pink flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl" data-icon="close">close</span>
+        </button>
+
+        <span id="modal-article-tag" class="text-accent-pink font-label-caps text-xs tracking-[0.1em] uppercase block mb-2 font-bold">STUDIO BLOG</span>
+        <h3 id="modal-article-title" class="font-headline-lg text-2xl md:text-3xl text-primary uppercase mb-4 leading-tight font-extrabold tracking-tight">
+          ARTICLE TITLE
+        </h3>
+
+        <div id="modal-article-body" class="space-y-4 text-secondary font-body-md text-sm md:text-base leading-relaxed mb-8 font-normal">
+          <!-- Injected via JavaScript -->
+        </div>
+
+        <button onclick="window.closeNewsModal()" class="px-6 py-3 bg-[#18161E] border border-[#25222E] text-primary font-label-caps text-xs uppercase tracking-[0.08em] rounded-xl hover:bg-accent-magenta hover:text-white transition-all font-bold">
+          CLOSE ARTICLE
+        </button>
+      </div>
+    </div>
+
+    <!-- Main JavaScript -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
